@@ -9,6 +9,7 @@ import { loadFont } from "./fonts";
 import { boundsOf, findInTree, flatten, rotatePoint, unionRects } from "./geometry";
 import { uid, clamp, debounce } from "./util";
 import { dbAll, dbDelete, dbGet, dbPut } from "./db";
+import { purgeRemovedSamples } from "./purge-storage";
 import { DEFAULT_FORMAT, PANORAMA_MAX, PANORAMA_MIN, panoramaCount, panoramaFormat, ratioLabel } from "./formats";
 import { newFill } from "./media-math";
 import { slideFills } from "./timeline";
@@ -344,6 +345,8 @@ export const useStore = create<Store>()((set, get) => {
       try {
         const saved = await dbGet<UserPreset[]>("kv", "presets").catch(() => undefined);
         if (Array.isArray(saved)) set({ presets: saved });
+        // hard rule: leftovers of the removed sample photos are deleted from this device before anything is shown
+        await purgeRemovedSamples().catch(() => 0);
         await loadAssets();
         set({ assets: allAssets() });
         await get().refreshProjects();

@@ -116,3 +116,12 @@ The app opens on a projects page, never straight into the editor: **Create**, **
 delete). A reload lands there again. The editor is somewhere you go to and can leave ("All projects" in the menu, the back arrow on a phone).
 Keyboard shortcuts and paste do nothing while the front page is showing. Project cards describe a project the same way everywhere
 ("Carousel · 4:5 · 5 slides", "Panorama · 4:5 · 3 slides", "Photo & video edit · 6 items").
+
+## 8. Pictures (hard rule)
+
+- **No personal pictures, and nothing fetched from the owner's Figma files, ever ships.** Figma is a source of layouts only: no photos,
+  artworks or exports from it in `public/`, tests, templates, samples, artifacts, the deployed site or git history.
+- **The only built-in photos are the three the owner supplied** (penguin, sandpiper, leaf: `public/samples/sample-1..3.jpg` and their crops in
+  `tests/fixtures`). Anything else a test needs is generated.
+- Copies the app made on someone's device before this rule are removed at start-up by `purgeRemovedSamples()` (`src/lib/purge*.ts`): it
+  deletes library photos named `dharamshala-N.*`, empties the frames that showed them and drops those projects' thumbnails. Keep it.
