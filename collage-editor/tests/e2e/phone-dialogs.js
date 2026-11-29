@@ -24,7 +24,7 @@ const probe = (page, root) => page.evaluate((sel) => {
     const q = b.getBoundingClientRect();
     return q.right > vw + 1 || q.left < -1;
   }).map((b) => (b.getAttribute('aria-label') || b.textContent || b.tagName).trim().slice(0, 24));
-  const wrapped = [...el.querySelectorAll('button')].filter((b) => b.offsetParent !== null && b.getBoundingClientRect().height > 60 && b.textContent.trim().length < 20 && !b.querySelector('canvas,img')).map((b) => b.textContent.trim().slice(0, 24));
+  const wrapped = [...el.querySelectorAll('button')].filter((b) => b.offsetParent !== null && b.getBoundingClientRect().height > 60 && b.textContent.trim().length < 20 && !b.querySelector('canvas,img') && !b.matches('[data-testid=home-template]')) // a template card is tall on purpose: it holds its preview.map((b) => b.textContent.trim().slice(0, 24));
   return { w: Math.round(r.width), vw, fitsW: r.left >= -1 && r.right <= vw + 1, fitsH: r.top >= -1 && r.bottom <= vh + 1, overflowX: scroller.slice(0, 3).map((n) => `${n.tagName}.${String(n.className).slice(0, 40)}:${(n.textContent || '').trim().slice(0, 16)}`), offscreen, wrapped, docScroll: document.documentElement.scrollWidth > vw + 1 };
 }, root);
 
