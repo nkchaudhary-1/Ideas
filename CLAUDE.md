@@ -112,10 +112,11 @@ A new user must never have to guess what they are making or what to do next.
 
 ## 7. The front page
 
-The app opens on a projects page, never straight into the editor: **Create**, **Edit photos & videos**, and your saved projects (open, duplicate,
-delete). A reload lands there again. The editor is somewhere you go to and can leave ("All projects" in the menu, the back arrow on a phone).
-Keyboard shortcuts and paste do nothing while the front page is showing. Project cards describe a project the same way everywhere
-("Carousel · 4:5 · 5 slides", "Panorama · 4:5 · 3 slides", "Photo & video edit · 6 items").
+The app opens on a projects page, never straight into the editor. **Create** and **Edit photos & videos** are buttons in the top-right corner (on a phone
+"Create" and "Edit"), beside the theme toggle; under the heading is a **carousel of templates** you scroll or step through, and one tap on a template starts a
+project from it, opened straight in the editor; below that, your saved projects (open, duplicate, delete). A reload lands there again. The editor is somewhere
+you go to and can leave ("All projects" in the menu, the back arrow on a phone). Keyboard shortcuts and paste do nothing while the front page is showing.
+Project cards describe a project the same way everywhere ("Carousel · 4:5 · 5 slides", "Panorama · 4:5 · 3 slides", "Photo & video edit · 6 items").
 
 ## 8. Pictures (hard rule)
 

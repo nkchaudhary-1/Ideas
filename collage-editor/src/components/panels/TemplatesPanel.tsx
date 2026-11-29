@@ -47,7 +47,7 @@ export function Schematic({ slide, width = 120 }: { slide: Slide; width?: number
 }
 
 /** the template as it will look: drawn by the real renderer when the card scrolls into view, with a wireframe in its place until then */
-function TemplateThumb({ t, slide }: { t: Template; slide: Slide }) {
+export function TemplateThumb({ t, slide }: { t: Template; slide: Slide }) {
   const box = useRef<HTMLDivElement>(null);
   const [src, setSrc] = useState<string | null>(() => cachedThumb(t.id));
   useEffect(() => {

@@ -24,7 +24,7 @@ Minimal, floating, light or dark. The canvas fills the middle; everything else i
 
 ## Start from your projects
 
-The app opens on a front page, not in the editor: **Create**, **Edit photos & videos**, and a grid of your saved projects, each with its kind and size ("Carousel · 4:5 · 5 slides"), when it was last edited, and Duplicate and Delete. A reload lands there again; "All projects" in the menu (or the back arrow on a phone) brings you back from the editor.
+The app opens on a front page, not in the editor: **Create** and **Edit photos & videos** in the top-right corner, a swipeable carousel of templates (one tap starts a project from one), and a grid of your saved projects, each with its kind and size ("Carousel · 4:5 · 5 slides"), when it was last edited, and Duplicate and Delete. A reload lands there again; "All projects" in the menu (or the back arrow on a phone) brings you back from the editor.
 
 ## Always know where you are
 

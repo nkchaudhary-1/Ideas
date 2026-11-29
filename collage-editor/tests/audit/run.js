@@ -54,7 +54,7 @@ const store = (p, fn, arg) => p.evaluate(fn, arg);
   const closeAny = async () => { await page.keyboard.press('Escape'); await wait(page, 150); await page.mouse.click(5, 5).catch(() => {}); await wait(page, 100); };
 
   // ── the front page (nothing saved yet), then the entry dialog it opens
-  await run('home-empty', async () => {});
+  await run('home-empty', async () => { await wait(page, 3500); }); // the template previews draw lazily
   await page.click('[data-testid=home-create]'); await page.waitForSelector('[data-testid=new-project-dialog]');
   await run('dlg-new-collage', async () => {});
   await run('dlg-new-collage-pano', async () => { await page.click('[data-testid=mode-panorama]'); await wait(page, 300); });

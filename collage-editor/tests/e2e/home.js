@@ -102,11 +102,34 @@ const cards = (page) => page.evaluate(() => [...document.querySelectorAll('[data
   ok(list.length === 1 && /Panorama · 4:5 · 3 slides/.test(list[0]) && !/12:5/.test(list[0]), 'a panorama reads "4:5 · 3 slides", not 12:5', list);
   await ctx.close();
 
+  // ── Create and Edit photos & videos sit in the top-right corner, and a carousel of templates starts a project in one tap
+  ({ ctx, page } = await fresh({ viewport: { width: 1360, height: 820 } }));
+  const pos = await page.evaluate(() => { const r = (id) => document.querySelector(`[data-testid=${id}]`).getBoundingClientRect(); const c = r('home-create'), e = r('home-edit'); return { top: Math.round(Math.min(c.top, e.top)), left: Math.round(Math.min(c.left, e.left)), right: Math.round(Math.max(c.right, e.right)), vw: innerWidth, h1Top: Math.round(document.querySelector('h1').getBoundingClientRect().top), cards: document.querySelectorAll('[data-testid=home] section[aria-label="Start something new"]').length }; });
+  ok(pos.top < 80 && pos.top < pos.h1Top && pos.left > pos.vw / 2 && pos.right <= pos.vw, 'Create and Edit photos & videos are in the top-right corner, above the heading', pos);
+  ok(pos.cards === 0, 'and the two big start cards are gone');
+  ok(await page.locator('[data-testid=home-templates]').isVisible() && (await page.locator('[data-testid=home-template]').count()) >= 8, 'a carousel of templates sits under the heading', await page.locator('[data-testid=home-template]').count());
+  await page.waitForFunction(() => document.querySelectorAll('[data-testid=home-template] [data-testid=template-thumb]').length >= 3, null, { timeout: 20000 }).catch(() => {});
+  ok((await page.locator('[data-testid=home-template] [data-testid=template-thumb]').count()) >= 3, 'its cards show real previews of the templates');
+  const sl0 = await page.evaluate(() => document.querySelector('[data-testid=home-template-rail]').scrollLeft);
+  await page.click('[data-testid=home-templates-next]'); await page.waitForTimeout(700);
+  const sl1 = await page.evaluate(() => document.querySelector('[data-testid=home-template-rail]').scrollLeft);
+  ok(sl1 > sl0 + 100, 'the arrow steps along the row', { sl0, sl1 });
+  await page.click('[data-testid=home-templates-prev]'); await page.waitForTimeout(700);
+  ok((await page.evaluate(() => document.querySelector('[data-testid=home-template-rail]').scrollLeft)) < sl1, 'and back again');
+  const first = await page.locator('[data-testid=home-template]').first().getAttribute('aria-label');
+  const firstName = first.replace(/^Start from the /, '').replace(/ template$/, '');
+  await page.locator('[data-testid=home-template]').first().click(); await page.waitForSelector('[data-testid=editor-root]'); await page.waitForTimeout(900);
+  const made = await page.evaluate(() => { const s = window.__store.getState(); const sl = s.project.slides[0]; return { name: s.project.name, n: sl.elements.length, w: sl.width, h: sl.height, home: s.ui.home }; });
+  ok(made.name === firstName && made.n > 0 && !made.home, 'one tap on a template opens the editor with that design', { firstName, made });
+  await ctx.close();
+
   // ── on a phone
   ({ ctx, page } = await fresh({ ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }));
   const view = await page.evaluate(() => { const r = (id) => document.querySelector(`[data-testid=${id}]`).getBoundingClientRect(); const c = r('home-create'), e = r('home-edit'); return { sideways: document.documentElement.scrollWidth - innerWidth, createInside: c.left >= 0 && c.right <= innerWidth, bothVisible: e.bottom <= innerHeight, tall: Math.round(c.height) }; });
   ok(view.sideways <= 0 && view.createInside, 'the front page fits a phone with no sideways scroll', view);
   ok(view.bothVisible && view.tall <= 140, 'both ways to start are on the first screen, in compact rows', view);
+  const rail = await page.evaluate(() => { const r = document.querySelector('[data-testid=home-template-rail]'); const nx = document.querySelector('[data-testid=home-templates-next]'); return { scrolls: r.scrollWidth > r.clientWidth + 50, arrows: !!nx && getComputedStyle(nx.parentElement).display !== 'none', sideways: document.documentElement.scrollWidth - innerWidth }; });
+  ok(rail.scrolls && !rail.arrows && rail.sideways <= 0, 'on a phone the template row swipes (no arrows) and the page itself does not scroll sideways', rail);
   await page.tap('[data-testid=home-create]'); await page.waitForSelector('[data-testid=new-project-dialog]');
   await page.tap('[data-testid=mode-single]'); await page.tap('[data-testid=create-project]'); await page.waitForTimeout(1600);
   ok((await count(page, '[data-testid=editor-root]')) === 1, 'on a phone too, creating opens the editor');

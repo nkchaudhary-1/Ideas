@@ -1,7 +1,7 @@
 import type { Asset, Element, Slide } from "./types";
 import { useStore, getSlide, firstEmptySegment } from "./store";
 import { makeGrid, makeMedia, makeShape, makeSlide } from "./factory";
-import { SEGMENT, panoramaCount } from "./formats";
+import { FORMATS, SEGMENT, panoramaCount, ratioLabel } from "./formats";
 import { GRID_PRESETS, mapCells, presetCellCount, treeFromPreset, cellsOf } from "./grid-engine";
 import { newFill } from "./media-math";
 import { fitSlide, type Template } from "./templates";
@@ -132,4 +132,12 @@ export function applyTemplate(t: Template, mode: "replace" | "append" = "replace
   }
   void preloadFonts(slides.flatMap((sl) => flatten(sl.elements)).filter((e) => e.type === "text").map((e) => ({ family: (e as { fontFamily: string }).fontFamily, weight: (e as { fontWeight: number }).fontWeight })));
   st().requestFit();
+}
+
+/** a new project made from a template, opened straight in the editor: the template's own size and kind, named after it */
+export function startFromTemplate(t: Template) {
+  const format = FORMATS.find((f) => f.width === t.size.w && f.height === t.size.h)
+    ?? { id: "custom", label: t.name, ratio: ratioLabel(t.size.w, t.size.h), width: t.size.w, height: t.size.h };
+  st().newProject({ kind: t.kind, format, name: t.name });
+  applyTemplate(t, "replace");
 }
